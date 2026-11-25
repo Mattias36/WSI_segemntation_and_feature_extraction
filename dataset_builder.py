@@ -1,21 +1,3 @@
-"""
-Ulepszony, deterministyczny generator i weryfikator zbiorów testowych (Zgodny z Sekcją 2 specyfikacji projektu).
-
-Główne wymagania z Sekcji 2 (Projekt_przejściowy_wstęp.pdf):
-1. Zbiór Łatwy (min. 10 obrazów, 256x256px, skala 0):
-   - Kafelki o wysokim kontraście i ostrości (sprawdzane zarówno na obrazie surowym, jak i po normalizacji Macenko),
-   - Brak szwów skanera (seams) oraz minimalny udział pustego tła szkiełka (<= 5%),
-   - Znormalizowane algorytmem Macenko, zawierające wyraziste jądra komórkowe bez artefaktów.
-2. Zbiór Średni (min. 10 obrazów, 256x256px, skala 0):
-   - Kafelki surowe (RAW) z różnych preparatów/pacjentów o dużej zmienności odcieni barwienia H&E (stain variability),
-   - Duże zagęszczenie i nachodzenie na siebie jąder komórkowych.
-3. Zbiór Trudny (min. 10 obrazów, 256x256px, skala 0):
-   - Kafelki zawierające istotne, zweryfikowane artefakty tkankowe i optyczne na obszarze tkanki:
-     * ślady markera/tuszu chirurgicznego (niebieski, zielony, czarny tusz na tkance z jądrami, z wykluczeniem krwotoków),
-     * zagniecenia preparatu (tissue folds - podwójna/potrójna nałożona warstwa tkanki o silnej absorpcji optycznej),
-     * nieostrości optyczne (optical blur - rozmyte, nieostre obszary tkanki bogatej w jądra komórkowe).
-"""
-
 from pathlib import Path
 import cv2
 import numpy as np
